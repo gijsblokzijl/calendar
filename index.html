@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1a202c">
+    <title>Agenda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NzYgNTEyIj48cGF0aCBmaWxsPSIjNjNiM2VkIiBkPSJNMjgwLjM3IDE0OC4yNkw5NiAzä¸€ç™¾UwLjExVjQ2NGExNiAxNiAwIDAgMCAxNiAxNmwxMTIgMGExNiAxNiAwIDAgMCAxNiAxNlYzNjhhMTYgMTYgMCAwIDEgMTYtMTZoNjRhMTYgMTYgMCAwIDEgMTYgMTZ2OTZhMTYgMTYgMCAwIDAgMTYgMTZsOTYgMGExNiAxNiAwIDAgMCAxNi0xNlYzMDAuMTFMMjk1LjYzIDE0OC4yNmExMi4xOSAxMi4xOSAwIDAgMC0xNS4yNiAwem01NzEuNiAyNTEuNDdMNTQ4LjgzIDIyOC43YTEyLjE4IDEyLjE4IDAgMCAwLTE3LjE1IDBsLTQ1LjE1IDQ1LjE1VjE5MmExNiAxNiAwIDAgMC0xNi0xNmgtMzJhMTYgMTYgMCAwIDAtMTYgMTZ2MzIuMDZMNDg0LjM3IDE2OS4xYTEyLjE3IDEyLjE7IDAgMCAwLTE3LjE1IDBMMjg4IDI0OC40MmwtNzkuMjItNzkuMjJhMTIuMTcgMTIuMTcgMCAwIDAtMTcuMTUgMGwtMTQ0LjkyIDE0NC45MmExMi4xOCAxMi4xOCAwIDAgMCAwIDE3LjE1TDIyLjY3IDIyLjY3YTEyLjE5IDEyLjE5IDAgMCAwIDE3LjE1IDBsMjIwLTIyMC4wNWMxMiAxMiAwIDAgMSA3LjEyNjIxNjk1MyAtMTIwLjA1YzEyLjE5IDAgMCAwIDE3LjE1IDBsMjIuNjctMjIuNjdhMTIuMTggMTIuMTggMCAwIDAgMC0xNy4xNXoiPjwvcGF0aD48L3N2Zz4=">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Thema "Donker" (default) */
+            --bg-primary: #1a202c;
+            --bg-secondary: #2d3748;
+            --bg-modal: rgba(45, 55, 72, 0.7);
+            --text-primary: #e2e8f0;
+            --text-secondary: #a0aec0;
+            --border-color: #4a5568;
+            --accent-primary: #63b3ed;
+            --accent-hover: #90cdf4;
+            --shadow-color: rgba(0, 0, 0, 0.2);
+            --bg-glass: rgba(45, 55, 72, 0.5);
+            --border-glass: rgba(74, 85, 104, 0.7);
+        }
+
+        /* Thema "Licht" */
+        body.theme-light {
+            --bg-primary: #f4f7fa;
+            --bg-secondary: #ffffff;
+            --bg-modal: rgba(255, 255, 255, 0.7);
+            --text-primary: #1a202c;
+            --text-secondary: #4a5568;
+            --border-color: #e2e8f0;
+            --accent-primary: #3182ce;
+            --accent-hover: #2b6cb0;
+            --shadow-color: rgba(0, 0, 0, 0.05);
+            --bg-glass: rgba(255, 255, 255, 0.5);
+            --border-glass: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Thema "Homey Glass" (Correctie: Neutraal Grijs/Zwart, geen blauwe gloed) */
+        body.theme-glass {
+            background-color: #111217; /* Diep zwart achtergrond */
+            background-image: none;
+            
+            --bg-primary: #111217;
+            /* Neutraal donkergrijs voor widgets/cards (Apple/Homey stijl) */
+            --bg-secondary: #1c1c1e; 
+            
+            --bg-modal: #1c1c1e;
+            --text-primary: #ffffff;
+            --text-secondary: #8e8e93; /* Apple/Homey secundaire tekst grijs */
+            
+            --border-color: rgba(255, 255, 255, 0.1); 
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            
+            --bg-glass: #2c2c2e; 
+            --border-glass: rgba(255, 255, 255, 0.1);
+        }
+
+        .theme-glass .header,
+        .theme-glass .agenda-nav,
+        .theme-glass .ics-config {
+            background-color: #1c1c1e !important; /* Neutraal grijs */
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 12px var(--shadow-color);
+            border-radius: 12px;
+        }
+
+        .theme-glass .modal {
+            background-color: #1c1c1e !important;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .theme-glass .sticky-top-bar {
+            background: transparent;
+        }
+
+        .theme-glass .agenda-nav {
+            margin-top: 4px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+            border-radius: 12px;
+        }
+        
+        .theme-glass .event-card {
+            background-color: #1c1c1e !important; /* Neutraal grijs */
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 6px var(--shadow-color);
+			border-left: 4px solid var(--accent-primary);
+        }
+        
+        .theme-glass .agenda-nav-btn {
+            background: rgba(255,255,255,0.08);
+            border: none;
+        }
+        
+        .theme-glass .input-field, .theme-glass .select-field {
+            background: #2c2c2e;
+            border-color: var(--border-color);
+            color: #fff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding-bottom: env(safe-area-inset-bottom);
+            overflow-x: hidden;
+            transition: background-color 0.3s ease;
+        }
+
+        .ptr-indicator {
+            display: none;
+            position: fixed;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-60px);
+            z-index: 1000;
+            width: 40px;
+            height: 40px;
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            box-shadow: 0 4px 8px var(--shadow-color);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .sticky-top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 8px 16px 0 16px;
+        }
+
+        .header {
+            background: var(--bg-secondary);
+            padding: 8px 16px; /* AANGEPAST: Minder padding (was 12px) voor minder hoogte */
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px var(--shadow-color);
+        }
+
+        .header h1 {
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+        .header h1 i {
+            margin-right: 5px;
+            font-size: 14px;
+            color: var(--accent-primary);
+        }
+        
+        .header-buttons {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .settings-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            padding: 6px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .settings-btn:active {
+            color: var(--accent-primary);
+            transform: scale(0.95);
+        }
+
+        .container {
+            padding: 12px 16px;
+            max-width: 428px;
+            margin: 0 auto;
+        }
+
+        /* Container voor de events zelf, apart van de nav */
+        #eventsListContainer {
+            min-height: 200px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+        }
+        .loading i {
+            font-size: 32px;
+            animation: spin 1s linear infinite;
+        }
+
+        .error {
+            padding: 16px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 8px;
+            color: #fca5a5;
+            margin-bottom: 16px;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            animation: fadeIn 0.2s;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            align-items: flex-end; 
+            justify-content: center;
+            padding: 0;
+        }
+
+        .modal {
+            background: var(--bg-secondary);
+            border-radius: 24px 24px 0 0; 
+            padding: 24px 24px max(env(safe-area-inset-bottom), 24px) 24px;
+            width: 100%;
+            max-width: 100%;
+            max-height: 90vh; 
+            overflow-y: auto;
+            box-shadow: 0 8px 32px var(--shadow-color);
+            animation: slideUp 0.3s;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 28px;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+        }
+
+        .ics-config {
+            margin-bottom: 20px;
+            padding: 16px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+        }
+
+        .ics-config-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .ics-label {
+            font-weight: 600;
+            color: var(--accent-primary);
+        }
+
+        .delete-feed-btn {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .delete-feed-btn i {
+            margin-right: 4px;
+        }
+
+        .input-group {
+            margin-bottom: 12px;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .input-field, .select-field {
+            width: 100%;
+            padding: 12px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 14px;
+            -webkit-appearance: none;
+        }
+        
+        .color-picker-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .color-picker-group .input-group {
+            flex: 1;
+        }
+        .color-picker-group input[type="color"] {
+            -webkit-appearance: none;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-primary);
+            cursor: pointer;
+        }
+        input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+        input[type="color"]::-webkit-color-swatch { border: none; border-radius: 6px; }
+
+        .input-field:focus, .select-field:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        .add-feed-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--accent-primary);
+            border: none;
+            border-radius: 8px;
+            color: var(--bg-primary);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 16px;
+        }
+        .add-feed-btn i {
+            margin-right: 6px;
+        }
+
+        .add-feed-btn:active {
+            background: var(--accent-hover);
+        }
+        
+        .test-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+        .test-btn i {
+            margin-right: 6px;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 14px;
+            background: #48bb78;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 24px;
+        }
+
+        .save-btn:active {
+            background: #68d391;
+        }
+        
+        /* Toggle Switch CSS */
+        .toggle-switch { 
+            position: relative; 
+            display: inline-block; 
+            width: 34px; 
+            height: 18px; 
+            flex-shrink: 0;
+        }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .toggle-slider { 
+            position: absolute; 
+            cursor: pointer; 
+            top: 0; left: 0; right: 0; bottom: 0; 
+            background-color: var(--border-color); 
+            border-radius: 999px; 
+            transition: .3s; 
+        }
+        .toggle-slider:before { 
+            position: absolute; 
+            content: ""; 
+            height: 12px; 
+            width: 12px; 
+            left: 3px; 
+            bottom: 3px; 
+            background-color: white; 
+            border-radius: 50%; 
+            transition: .3s; 
+        }
+        input:checked + .toggle-slider { background-color: var(--accent-primary); }
+        input:checked + .toggle-slider:before { transform: translateX(14px); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        .empty-state-icon i {
+            color: var(--accent-primary);
+            opacity: 0.7;
+        }
+
+        .spinner {
+            border: 3px solid var(--border-color);
+            border-top: 3px solid var(--accent-primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .tabs {
+            display: flex;
+            background: var(--bg-secondary);
+            padding: 8px 16px;
+            gap: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px 16px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            color: var(--text-secondary);
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        .tab-btn i {
+            margin-right: 8px;
+        }
+
+        .tab-btn.active {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            border-color: var(--accent-primary);
+        }
+
+        .tab-btn:active {
+            transform: scale(0.98);
+        }
+
+        .event-card {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            padding: 10px 16px;
+            margin-bottom: 8px;
+            border-left: 4px solid var(--accent-primary);
+            box-shadow: 0 2px 4px var(--shadow-color);
+        }
+
+        .event-time {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+        .event-time i {
+            margin-right: 6px;
+        }
+        
+        .event-calendar-name {
+            font-weight: 400;
+            margin-left: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex-shrink: 1;
+        }
+
+        .event-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0;
+            line-height: 1.3;
+            max-height: 2.6em;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .event-location {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+        .event-location i {
+            margin-right: 6px;
+        }
+
+        .agenda-section {
+            margin-bottom: 16px;
+        }
+
+        .agenda-section-title {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            padding-left: 4px;
+        }
+
+        .agenda-nav {
+            display: grid;
+            grid-template-columns: 28px 1fr 28px;
+            align-items: center;
+            column-gap: 8px;
+            padding: 6px 6px; /* pijlen dichter bij de rand */
+            border: 1px solid var(--border-color); 
+            border-radius: 12px;
+            margin: 0 0 10px 0; 
+            box-shadow: 0 2px 8px var(--shadow-color);
+        }
+        
+        .agenda-title-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+            min-width: 0; /* laat ellipsis werken op kleine schermen */
+        }
+        
+        .agenda-title-group h3 {
+            font-size: 12px; /* AANGEPAST: Kleiner lettertype (was 13px) */
+            color: var(--text-primary);
+            font-weight: 400; /* AANGEPAST: Regular gewicht (was 600) */
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .agenda-nav-btn {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            color: var(--text-primary);
+            font-size: 13px;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            cursor: pointer;
+            line-height: 26px;
+            flex-shrink: 0;
+        }
+
+        .agenda-nav-btn:active {
+            background: var(--border-color);
+        }
+
+    </style>
+</head>
+<body>
+    
+    <div class="ptr-indicator" id="ptrIndicator">
+        <i class="fas fa-arrow-down" id="ptrIcon"></i>
+    </div>
+
+    <div class="sticky-top-bar">
+        <div class="header">
+            <h1><i class="fas fa-calendar-alt"></i> Agenda</h1>
+            <div class="header-buttons">
+                <button class="settings-btn" onclick="cycleTheme()" title="Thema wisselen"><i class="fas fa-palette"></i></button>
+                <button class="settings-btn" onclick="openSettings()" title="Instellingen"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="agendaContainer">
+        <div class="loading">
+            <div class="spinner"></div>
+            <p style="margin-top: 16px;">Agenda laden...</p>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="settingsModal" onclick="closeModalOnOverlay(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title">Instellingen</h2>
+                <button class="close-btn" onclick="closeSettings()">&times;</button>
+            </div>
+            
+            <div class="tabs" style="position: static; padding: 0; margin-bottom: 20px; border-bottom: none;">
+                <button class="tab-btn active" onclick="switchSettingsTab('calendar')"><i class="fas fa-calendar-alt"></i> Agenda's</button>
+                <button class="tab-btn" onclick="switchSettingsTab('theme')"><i class="fas fa-palette"></i> Thema</button>
+            </div>
+
+            <div id="calendarSettings">
+                <div id="calendarConfigs"></div>
+                <button class="add-feed-btn" onclick="addCalendarConfig()"><i class="fas fa-plus"></i> Agenda Toevoegen</button>
+            </div>
+            
+            <div id="themeSettings" style="display: none;">
+                <div class="input-group">
+                    <label class="input-label">Kies een thema</label>
+                    <select id="themeSelector" class="select-field">
+                        <option value="dark">Donker (Standaard)</option>
+                        <option value="light">Licht</option>
+                        <option value="glass">Homey Widget (Dark)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button class="save-btn" onclick="saveSettings()">Opslaan</button>
+        </div>
+    </div>
+
+    <script>
+        let calendars = [];
+        let currentSettingsTab = 'calendar';
+        let currentTheme = 'dark';
+        
+        const MAX_CALENDARS = 3;
+        const CACHE_TTL_MINUTES = 15;
+
+        // Agenda Globals
+        let allAgendaEvents = [];
+        let currentAgendaDate = new Date();
+        // false = Dagoverzicht, true = Weekoverzicht
+        let isAgendaCompact = false; 
+        const AGENDA_COLORS = ['#63b3ed', '#48bb78', '#f6ad55'];
+
+        const CORS_PROXY = 'https://corsproxy.io/?';
+        
+        // Pull-to-Refresh Globals
+        let ptrThreshold = 80;
+        let startY = 0;
+        let currentY = 0;
+        let isDragging = false;
+
+        function initApp() {
+            loadThemeFromStorage();
+            setTheme(currentTheme);
+            
+            loadCalendarsFromStorage();
+            loadAgendaViewMode();
+            
+            loadAgenda();
+            
+            initPullToRefresh();
+        }
+
+        // --- Caching Functie ---
+        async function fetchWithCache(url, cacheKey, ttlMinutes, force = false) {
+            const now = new Date().getTime();
+            
+            if (!force) {
+                const cachedItem = localStorage.getItem(cacheKey);
+                if (cachedItem) {
+                    const { timestamp, data } = JSON.parse(cachedItem);
+                    if (now - timestamp < ttlMinutes * 60 * 1000) {
+                        return data;
+                    }
+                }
+            }
+            
+            const response = await fetch(CORS_PROXY + url);
+            if (!response.ok) {
+                throw new Error(`Netwerkfout: ${response.statusText}`);
+            }
+            const data = await response.text();
+            
+            const itemToCache = { timestamp: now, data: data };
+            localStorage.setItem(cacheKey, JSON.stringify(itemToCache));
+            
+            return data;
+        }
+        
+        function refreshAll(force = false) {
+            return loadAgenda(force);
+        }
+        
+        function initPullToRefresh() {
+            document.body.addEventListener('touchstart', (e) => {
+                if (window.scrollY === 0) {
+                    isDragging = true;
+                    startY = e.touches[0].screenY;
+                }
+            }, { passive: true });
+
+            document.body.addEventListener('touchmove', (e) => {
+                if (!isDragging || window.scrollY > 0) return;
+
+                currentY = e.touches[0].screenY;
+                let diff = currentY - startY;
+
+                if (diff < 0) {
+                    isDragging = false;
+                }
+            }, { passive: false });
+
+            document.body.addEventListener('touchend', () => {
+                if (!isDragging) return;
+                isDragging = false;
+                
+                let diff = currentY - startY;
+                if (diff / 2 > ptrThreshold / 2 && window.scrollY === 0) {
+                    refreshAll(true);
+                }
+                startY = 0;
+                currentY = 0;
+            });
+        }
+
+        // --- Thema Functies ---
+        function loadThemeFromStorage() {
+            currentTheme = localStorage.getItem('appTheme') || 'dark';
+        }
+
+        function saveThemeToStorage() {
+            localStorage.setItem('appTheme', currentTheme);
+        }
+
+        function setTheme(themeName) {
+            document.body.className = themeName === 'glass' ? 'theme-glass' : (themeName === 'light' ? 'theme-light' : '');
+            
+            const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+            if (themeName === 'glass') {
+                metaThemeColor.setAttribute('content', '#000000');
+            } else if (themeName === 'light') {
+                metaThemeColor.setAttribute('content', '#ffffff');
+            } else {
+                metaThemeColor.setAttribute('content', '#1a202c');
+            }
+        }
+        
+        function cycleTheme() {
+            const themes = ['dark', 'light', 'glass'];
+            const currentIndex = themes.indexOf(currentTheme);
+            const nextIndex = (currentIndex + 1) % themes.length;
+            currentTheme = themes[nextIndex];
+            
+            setTheme(currentTheme);
+            saveThemeToStorage();
+            
+            const themeSelector = document.getElementById('themeSelector');
+            if (themeSelector) {
+                themeSelector.value = currentTheme;
+            }
+        }
+
+        // --- Opslag Functies ---
+        function loadCalendarsFromStorage() {
+            const stored = localStorage.getItem('icsCalendars');
+            if (stored) {
+                calendars = JSON.parse(stored);
+                calendars.forEach((cal, index) => {
+                    if (!cal.color) {
+                        cal.color = AGENDA_COLORS[index % AGENDA_COLORS.length];
+                    }
+                });
+            } else {
+                calendars = [];
+            }
+        }
+
+        function saveCalendarsToStorage() {
+            localStorage.setItem('icsCalendars', JSON.stringify(calendars));
+        }
+        
+        function loadAgendaViewMode() {
+            isAgendaCompact = localStorage.getItem('agendaViewMode') === 'true';
+        }
+
+        function saveAgendaViewMode() {
+            localStorage.setItem('agendaViewMode', isAgendaCompact);
+        }
+
+        function getEmptyStateHTML(message = "Geen agendaitems") {
+            return `
+                <div class="empty-state">
+                    <div class="empty-state-icon"><i class="fas fa-inbox"></i></div>
+                    <h3>${message}</h3>
+                </div>
+            `;
+        }
+        
+        function showMainEmptyState(message) {
+             const defaultMessage = `
+                <div class="empty-state">
+                    <div class="empty-state-icon"><i class="fas fa-inbox"></i></div>
+                    <h3>${message}</h3>
+                    <p style="margin-top: 8px;">Klik op Instellingen om te configureren</p>
+                </div>
+            `;
+            document.getElementById('agendaContainer').innerHTML = defaultMessage;
+        }
+
+        function switchSettingsTab(tab) {
+            currentSettingsTab = tab;
+            const modal = document.getElementById('settingsModal');
+            const modalTabs = modal.querySelector('.tabs');
+            if (modalTabs) {
+                modalTabs.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            }
+            
+            document.getElementById('calendarSettings').style.display = 'none';
+            document.getElementById('themeSettings').style.display = 'none';
+
+            if (tab === 'calendar') {
+                if (modalTabs) modalTabs.querySelectorAll('.tab-btn')[0].classList.add('active');
+                document.getElementById('calendarSettings').style.display = 'block';
+                renderCalendarConfigs();
+            } else {
+                if (modalTabs) modalTabs.querySelectorAll('.tab-btn')[1].classList.add('active');
+                document.getElementById('themeSettings').style.display = 'block';
+                document.getElementById('themeSelector').value = currentTheme;
+            }
+        }
+
+        // --- Agenda Functies ---
+        async function loadAgenda(force = false) {
+            const container = document.getElementById('agendaContainer');
+            
+            if (calendars.length === 0) {
+                showMainEmptyState('Geen agenda geconfigureerd');
+                return;
+            }
+
+            if (!force) container.innerHTML = `<div class="loading"><div class="spinner"></div><p style="margin-top: 16px;">Agenda's laden...</p></div>`;
+
+            allAgendaEvents = [];
+            try {
+                for (const cal of calendars) {
+                    if (!cal.url) continue;
+                    try {
+                        const icsData = await fetchWithCache(
+                            cal.url.replace('webcal://', 'https://'), 
+                            'ics_' + cal.url, 
+                            CACHE_TTL_MINUTES, 
+                            force
+                        );
+                        const events = parseICS(icsData);
+                        events.forEach(e => {
+                            e.color = cal.color;
+                            e.calendarName = cal.name;
+                            allAgendaEvents.push(e);
+                        });
+                    } catch (e) {
+                        console.error(`Fout bij laden van agenda ${cal.name}:`, e);
+                    }
+                }
+                
+                allAgendaEvents.sort((a, b) => a.start - b.start);
+                renderAgenda();
+
+            } catch (error) {
+                console.error('Error loading ICS:', error);
+                if (!force) container.innerHTML = `<div class="error">⚠️ Kan agenda niet laden: ${error.message}</div>`;
+            }
+        }
+
+        function parseICS(icsData) {
+            const events = [];
+            const unfoldedData = icsData.replace(/\r?\n /g, '');
+            const eventBlocks = unfoldedData.match(/BEGIN:VEVENT([\s\S]*?)END:VEVENT/g);
+            if (!eventBlocks) return [];
+
+            for (const block of eventBlocks) {
+                const event = { isAllDay: false };
+
+                const getProp = (name) => {
+                    const match = block.match(new RegExp(`^${name}((?:;[^:]*)?):(.*)`, 'im'));
+                    if (!match) return { value: null, params: null };
+                    return {
+                        params: match[1] || null,
+                        value: match[2] ? match[2].trim() : null
+                    };
+                };
+                
+                const dtstartProp = getProp('DTSTART');
+                const dtendProp = getProp('DTEND');
+
+                event.summary = getProp('SUMMARY').value;
+                event.start = parseICSDate(dtstartProp.value);
+                event.end = parseICSDate(dtendProp.value);
+                event.location = getProp('LOCATION').value;
+
+                const isAllDayByDate = (dtstartProp.params && dtstartProp.params.includes('VALUE=DATE'));
+
+                if (isAllDayByDate) {
+                    event.isAllDay = true;
+                    if (event.start) {
+                        event.start.setHours(0, 0, 0, 0);
+                    }
+                    
+                    if (!event.end) {
+                        event.end = new Date(event.start);
+                    } 
+                    else if (event.end.getTime() > event.start.getTime()) {
+                        event.end = new Date(event.end.getTime() - 1);
+                    }
+                    event.end.setHours(23, 59, 59, 999);
+
+                } else if (event.start && event.end && event.start.getTime() === event.end.getTime()) {
+                    if (event.start.getHours() === 0 && event.start.getMinutes() === 0) {
+                        event.isAllDay = true;
+                        event.end.setHours(23, 59, 59, 999);
+                    }
+                } else if (event.start && !event.end) {
+                    event.isAllDay = false;
+                    event.end = new Date(event.start.getTime() + 60 * 60 * 1000);
+                }
+                
+                if (event.start && event.end && !isNaN(event.start.getTime())) {
+                    events.push(event);
+                }
+            }
+            return events;
+        }
+
+        function parseICSDate(dateStr) {
+            if (!dateStr) return null;
+            const year = dateStr.substring(0, 4);
+            const month = dateStr.substring(4, 6);
+            const day = dateStr.substring(6, 8);
+            
+            if (dateStr.length > 8) {
+                const hour = dateStr.substring(9, 11);
+                const minute = dateStr.substring(11, 13);
+                const second = dateStr.substring(13, 15) || '00';
+                
+                if (dateStr.endsWith('Z')) {
+                    return new Date(`${year}-${month}-${day}T${hour}:${minute}:${second}Z`);
+                } else {
+                    return new Date(year, month - 1, day, hour, minute, second);
+                }
+            }
+            return new Date(year, month - 1, day, 0, 0, 0);
+        }
+
+        // --- Agenda View Functies ---
+        function renderAgenda() {
+            // Als compact true is = WEEK overzicht
+            // Als compact false is = DAG overzicht
+            if (isAgendaCompact) {
+                renderAgendaWeek();
+            } else {
+                renderAgendaDay();
+            }
+        }
+        
+        function changePeriod(direction) {
+            if (isAgendaCompact) {
+                // In week modus: verspring 7 dagen
+                currentAgendaDate.setDate(currentAgendaDate.getDate() + (7 * direction));
+            } else {
+                // In dag modus: verspring 1 dag
+                currentAgendaDate.setDate(currentAgendaDate.getDate() + direction);
+            }
+            renderAgenda();
+        }
+        
+        function toggleAgendaView(isWeekView) {
+            isAgendaCompact = isWeekView;
+            saveAgendaViewMode();
+            renderAgenda();
+        }
+
+        // --- Render Dagoverzicht ---
+        function renderAgendaDay() {
+            const container = document.getElementById('agendaContainer');
+            container.innerHTML = ''; // Maak main container leeg
+            
+            const dayStart = new Date(currentAgendaDate);
+            dayStart.setHours(0, 0, 0, 0);
+            
+            const dayEnd = new Date(currentAgendaDate);
+            dayEnd.setHours(23, 59, 59, 999);
+
+            // 1. Voeg Navigatie toe (Blijft altijd)
+            const nav = createAgendaNav(
+                currentAgendaDate.toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' })
+            );
+            container.appendChild(nav);
+            
+            // 2. Maak content container (voor events of lege staat)
+            const contentDiv = document.createElement('div');
+            contentDiv.id = 'eventsListContainer';
+            container.appendChild(contentDiv);
+
+            const dayEvents = allAgendaEvents.filter(e => e.start < dayEnd && e.end > dayStart);
+            
+            if (dayEvents.length === 0) {
+                contentDiv.innerHTML = getEmptyStateHTML("Geen agendaitems");
+                return;
+            }
+
+            dayEvents.forEach(event => {
+                contentDiv.appendChild(createEventCard(event));
+            });
+        }
+
+        // --- Render Weekoverzicht ---
+        function renderAgendaWeek() {
+            const container = document.getElementById('agendaContainer');
+            container.innerHTML = ''; // Maak main container leeg
+            
+            const weekStart = getWeekStart(currentAgendaDate);
+            const weekEnd = new Date(weekStart);
+            weekEnd.setDate(weekEnd.getDate() + 6);
+
+            // 1. Voeg Navigatie toe (Blijft altijd)
+            // AANGEPAST: Week -> Wk
+            const nav = createAgendaNav(
+                `Wk ${getWeekNumber(weekStart)}: ${weekStart.toLocaleDateString('nl-NL', {day:'numeric', month:'short'})} - ${weekEnd.toLocaleDateString('nl-NL', {day:'numeric', month:'short'})}`
+            );
+            container.appendChild(nav);
+
+            // 2. Maak content container
+            const contentDiv = document.createElement('div');
+            contentDiv.id = 'eventsListContainer';
+            container.appendChild(contentDiv);
+
+            let eventsFoundInWeek = false;
+            for (let i = 0; i < 7; i++) {
+                const day = new Date(weekStart);
+                day.setDate(day.getDate() + i);
+                const dayStart = new Date(day); dayStart.setHours(0, 0, 0, 0);
+                const dayEnd = new Date(day); dayEnd.setHours(23, 59, 59, 999);
+
+                const dayEvents = allAgendaEvents.filter(e => e.start < dayEnd && e.end > dayStart);
+
+                if (dayEvents.length > 0) {
+                    eventsFoundInWeek = true;
+                    const section = document.createElement('div');
+                    section.className = 'agenda-section';
+                    section.innerHTML = `<div class="agenda-section-title">${day.toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' })}</div>`;
+                    
+                    dayEvents.forEach(event => {
+                        section.appendChild(createEventCard(event));
+                    });
+                    contentDiv.appendChild(section);
+                }
+            }
+
+            if (!eventsFoundInWeek) {
+                contentDiv.innerHTML = getEmptyStateHTML("Geen agendaitems");
+            }
+        }
+        
+        function getWeekStart(date) {
+            const d = new Date(date);
+            const day = d.getDay();
+            const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+            d.setDate(diff);
+            d.setHours(0, 0, 0, 0);
+            return d;
+        }
+
+        function getWeekNumber(d) {
+            d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+            d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay()||7));
+            var yearStart = new Date(Date.UTC(d.getUTCFullYear(),0,1));
+            var weekNo = Math.ceil(( ( (d - yearStart) / 86400000) + 1)/7);
+            return weekNo;
+        }
+
+        function createAgendaNav(title) {
+            const nav = document.createElement('div');
+            nav.className = 'agenda-nav';
+            nav.innerHTML = `
+                <button class="agenda-nav-btn" onclick="changePeriod(-1)"><i class="fas fa-chevron-left"></i></button>
+                <div class="agenda-title-group">
+                    <h3>${title}</h3>
+                    <label class="toggle-switch" title="Wissel dag/week">
+                        <input type="checkbox" id="agendaViewToggle" ${isAgendaCompact ? 'checked' : ''} onchange="toggleAgendaView(this.checked)">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <button class="agenda-nav-btn" onclick="changePeriod(1)"><i class="fas fa-chevron-right"></i></button>
+            `;
+            return nav;
+        }
+
+        function createEventCard(event) {
+            const card = document.createElement('div');
+            card.className = 'event-card';
+            
+            card.style.borderLeftColor = event.color || 'var(--accent-primary)';
+            
+            const calendarNameHtml = `<span class="event-calendar-name">${event.calendarName || 'Agenda'}</span>`;
+            
+            let timeHtml = '';
+            if (event.isAllDay) {
+                timeHtml = `
+                    <div class="event-time">
+                        <span><i class="far fa-calendar-check"></i> Hele dag</span>
+                        ${calendarNameHtml}
+                    </div>`;
+            } else {
+                const timeStr = event.start.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
+                const endTimeStr = (event.end && event.end.getTime() !== event.start.getTime()) ? ' - ' + event.end.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' }) : '';
+                timeHtml = `
+                    <div class="event-time">
+                        <span><i class="far fa-clock"></i> ${timeStr}${endTimeStr}</span>
+                        ${calendarNameHtml}
+                    </div>`;
+            }
+
+            let locationHtml = '';
+            if (event.location) {
+                let formattedLocation = event.location
+                    .replace(/\\;/g, ' | ')
+                    .replace(/\\n/gi, ' ')
+                    .replace(/\\,/g, ',');
+                formattedLocation = formattedLocation.replace(/\s+/g, ' ').trim().replace(/^[\/,\s]+|[\/,\s]+$/g, '');
+                if (formattedLocation) {
+                    locationHtml = `<div class="event-location"><i class="fas fa-map-marker-alt"></i> ${formattedLocation}</div>`;
+                }
+            }
+
+            card.innerHTML = `
+                ${timeHtml}
+                <div class="event-title">${event.summary || 'Geen titel'}</div>
+                ${locationHtml}
+            `;
+            return card;
+        }
+
+        async function testIcsUrl(index, inputId) {
+            const urlInput = document.getElementById(inputId);
+            let url = urlInput.value.replace('webcal://', 'https://');
+            if (!url) { alert('Voer eerst een URL in'); return; }
+
+            const btn = event.target.closest('button');
+            btn.innerHTML = '⏳ Testen...';
+            btn.disabled = true;
+
+            try {
+                const response = await fetch(CORS_PROXY + url);
+                const data = await response.text();
+                
+                if (data.includes('BEGIN:VCALENDAR')) {
+                    alert('✅ Agenda URL werkt!');
+                    urlInput.value = url;
+                    updateCalendar(index, 'url', url);
+                } else {
+                    alert('⚠️ Dit lijkt geen geldige ICS kalender te zijn.');
+                }
+            } catch (error) {
+                alert('❌ Kan agenda niet laden: ' + error.message);
+            } finally {
+                btn.innerHTML = '<i class="fas fa-search"></i> Test URL';
+                btn.disabled = false;
+            }
+        }
+
+        // --- Instellingen Modal Functies ---
+        function openSettings() {
+            renderCalendarConfigs();
+            document.getElementById('themeSelector').value = currentTheme;
+            document.getElementById('settingsModal').classList.add('active');
+            switchSettingsTab(currentSettingsTab);
+        }
+
+        function closeSettings() {
+            document.getElementById('settingsModal').classList.remove('active');
+        }
+
+        function closeModalOnOverlay(event) {
+            if (event.target.id === 'settingsModal') closeSettings();
+        }
+
+        // Agenda Config
+        function renderCalendarConfigs() {
+            const container = document.getElementById('calendarConfigs');
+            container.innerHTML = '';
+            calendars.forEach((cal, index) => {
+                const div = document.createElement('div');
+                div.className = 'ics-config';
+                const urlInputId = `icsUrl_${index}`;
+                
+                div.innerHTML = `
+                    <div class="ics-config-header">
+                        <span class="ics-label">Agenda ${index + 1}</span>
+                        <button class="delete-feed-btn" onclick="deleteCalendar(${index})"><i class="fas fa-trash-alt"></i> Verwijder</button>
+                    </div>
+                    
+                    <div class="color-picker-group">
+                        <div class="input-group">
+                            <label class="input-label">Naam</label>
+                            <input type="text" class="input-field" value="${cal.name}" onchange="updateCalendar(${index}, 'name', this.value)">
+                        </div>
+                        <input type="color" value="${cal.color}" onchange="updateCalendar(${index}, 'color', this.value)">
+                    </div>
+                    
+                    <div class="input-group"><label class="input-label">Agenda URL (.ics)</label>
+                        <input type="url" class="input-field" id="${urlInputId}" value="${cal.url}" onchange="updateCalendar(${index}, 'url', this.value)">
+                    </div>
+                    <button class="test-btn" onclick="testIcsUrl(${index}, '${urlInputId}')"><i class="fas fa-search"></i> Test URL</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+        
+        function addCalendarConfig() {
+            if (calendars.length >= MAX_CALENDARS) {
+                alert(`Maximaal ${MAX_CALENDARS} agenda's toegestaan`); return;
+            }
+            const newColor = AGENDA_COLORS[calendars.length % AGENDA_COLORS.length];
+            calendars.push({ name: `Agenda ${calendars.length + 1}`, url: '', color: newColor });
+            renderCalendarConfigs();
+        }
+        
+        function deleteCalendar(index) {
+            calendars.splice(index, 1);
+            renderCalendarConfigs();
+        }
+        
+        function updateCalendar(index, field, value) {
+            calendars[index][field] = value;
+        }
+
+        // Opslaan
+        function saveSettings() {
+            saveCalendarsToStorage();
+            
+            currentTheme = document.getElementById('themeSelector').value;
+            saveThemeToStorage();
+            setTheme(currentTheme);
+            
+            closeSettings();
+            
+            loadAgenda(false);
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
